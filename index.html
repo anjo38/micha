@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Tuttu — A Little Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Continuous ambient snowfall, golden bokeh & cursor stardust -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Envelope Reveal -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+    <div class="envelope-card">
+      <button id="wax-seal-btn" class="envelope-monogram" type="button" aria-label="Open Tuttu's gift">T</button>
+      <span class="eyebrow">Happy New Year 2027 · Sealed With Love</span>
+      <h1 id="envelope-title" class="gold-gradient">Happy New Year, My Tuttu</h1>
+      <p>
+        I don't need big resolutions for 2027—honestly, I just want more of us. More quiet talks when the day slows
+        down, more of your smile that fixes my whole mood in seconds, and walking through every part of this new year
+        with my hand in yours. Break the seal to open a few surprises made just for you.
+      </p>
+      <div class="envelope-actions">
+        <button id="open-gift-btn" class="btn btn-gold" type="button">Break the Seal &amp; Open ✦</button>
+        <span class="envelope-hint">Tip: Sound plays a gentle music-box chime when opened</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Navigation -->
+    <nav class="top-nav" aria-label="Keepsake sections">
+      <a class="nav-brand" href="#top">✦ For <span class="gold-gradient">Tuttu</span></a>
+      <div class="nav-links">
+        <a href="#multiverse">Multiverse</a>
+        <a href="#words">Love Notes</a>
+        <a href="#constellation">Constellation</a>
+        <a href="#vouchers">Vouchers</a>
+        <a href="#studio">Card Studio</a>
+      </div>
+      <div class="nav-controls">
+        <button id="music-toggle" class="icon-pill" type="button" aria-pressed="false">♪ Music Box</button>
+        <button id="sparkle-burst-btn" class="icon-pill" type="button">✦ Sparks</button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Happy New Year 2027 · For Tuttu</span>
+          <h1 class="hero-title">
+            Walking Into 2027 <span class="gold-gradient">Beside You, Tuttu</span>
+          </h1>
+          <p class="hero-lead">
+            No matter how busy or messy life gets this year, you'll always be my favorite person to come back to, my
+            safest place, and the smile I want next to me under every sky. Here is to another year of us—starting with
+            six worlds made from our favorite portrait, a few quiet promises, and vouchers just for you.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#multiverse" class="btn btn-gold">Explore the 6 Worlds ↓</a>
+            <a href="#constellation" class="btn btn-ghost">Light Your Constellation ✦</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>7 Portraits</strong>
+              <span>Original sketch + 6 reimagined worlds</span>
+            </div>
+            <div class="hero-stat">
+              <strong>12 Truths</strong>
+              <span>Little reasons you mean everything</span>
+            </div>
+            <div class="hero-stat">
+              <strong>6 Vouchers</strong>
+              <span>Redeemable whenever Tuttu wants</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <div class="portrait-frame">
+            <img src="./portraits/00-original-sketch.jpg"
+              alt="Original snowy pencil sketch portrait of us smiling upward together" />
+            <div class="portrait-badge">
+              <span>Where Every Universe Begins</span>
+              <em>♥ Tuttu</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chapter 2: Portrait Multiverse + Split Slider -->
+    <section id="multiverse" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Chapter I · Portrait Multiverse</span>
+          <h2 class="section-title">Us, In <span class="gold-gradient">Every Universe</span></h2>
+          <p class="section-subtitle">
+            Drag the golden slider to transform our original pencil sketch into six completely different worlds—or tap
+            any portrait below to view full-screen and save it.
+          </p>
+        </div>
+
+        <!-- Split Before / After Studio -->
+        <div class="compare-studio">
+          <div class="compare-grid">
+            <div id="compare-viewport" class="compare-viewport"
+              aria-label="Before and after portrait comparison slider">
+              <img src="./portraits/00-original-sketch.jpg" alt="Original pencil sketch" />
+              <div id="compare-after-layer" class="compare-after-layer">
+                <img id="compare-after-img" src="./portraits/01-anime-lanterns.jpg" alt="Reimagined portrait" />
+              </div>
+              <div id="compare-divider" class="compare-divider">
+                <div class="compare-handle">⇄</div>
+              </div>
+              <span class="compare-pill compare-pill-left">Sketch</span>
+              <span id="compare-style-label" class="compare-pill compare-pill-right">Anime Lanterns</span>
+            </div>
+
+            <div>
+              <span class="eyebrow">Interactive Reveal</span>
+              <h3 id="compare-title" class="section-title" style="font-size: 2.1rem; margin-top: 0.5rem;">Twilight Sky
+                Lanterns</h3>
+              <div class="compare-caption-box">
+                <p id="compare-caption">"Even in a painted anime twilight, we are still looking up at the same warm
+                  lanterns—never letting go of each other's warmth."</p>
+              </div>
+              <div id="style-selector" class="style-selector" role="tablist" aria-label="Portrait artistic styles">
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                <a id="compare-download-btn" class="btn btn-gold" href="./portraits/01-anime-lanterns.jpg"
+                  download>Download This Portrait ↓</a>
+                <button id="compare-open-lightbox" class="btn btn-ghost" type="button">View Fullscreen ✦</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Gallery Grid -->
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Words Written in Gold -->
+    <section id="words" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Chapter II · Words Written in Gold</span>
+          <h2 class="section-title">Letters, Poems &amp; <span class="gold-gradient">Little Truths</span></h2>
+          <p class="section-subtitle">
+            Some feelings deserve a letter, some fit best in verse, and some are tiny everyday truths worth flipping
+            through one by one.
+          </p>
+        </div>
+
+        <div class="literary-tabs" role="tablist">
+          <button class="tab-pill active" data-tab="tab-letter" type="button" role="tab" aria-selected="true">The Love
+            Letter</button>
+          <button class="tab-pill" data-tab="tab-poems" type="button" role="tab" aria-selected="false">Two Poems For
+            You</button>
+          <button class="tab-pill" data-tab="tab-truths" type="button" role="tab" aria-selected="false">12 Little Truths
+            (Flip Cards)</button>
+        </div>
+
+        <div id="tab-letter" class="tab-panel active">
+          <article class="letter-paper">
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+              <h3 class="letter-salutation" style="margin:0;">Dearest Tuttu,</h3>
+              <button id="typewriter-btn" class="icon-pill" type="button">✦ Replay Typewriter Reveal</button>
+            </div>
+            <div id="letter-body" class="letter-body">
+              <p>There is a quiet kind of magic in the way you simply exist in my life. Whenever I look at our
+                picture—the snow drifting around us, those warm lights hanging in the air, and the two of us smiling
+                upward—it reminds me of how effortless joy feels whenever you are next to me.</p>
+              <p>You have this rare gift of turning ordinary evenings into memories I want to keep in six different art
+                styles and replay forever. It is in the sparkle in your eyes when you get excited about small things,
+                the grace in your smile, and the gentle calm I feel just knowing you are mine to care for.</p>
+              <p>No matter which season comes next or how busy the world gets, I hope you never doubt how deeply
+                admired, cherished, and adored you are. Here is to many more winter walks, shared laughter, warm drinks,
+                and quiet moments looking up at the same sky together.</p>
+            </div>
+            <div class="letter-sign">Forever grateful for you, always yours ♥</div>
+          </article>
+        </div>
+
+        <div id="tab-poems" class="tab-panel">
+          <div class="poems-grid">
+            <article class="poem-card">
+              <h3>Under the Same Golden Sky</h3>
+              <div class="poem-meta">A Sonnet for Tuttu</div>
+              <div class="poem-verse">Let December bring its quiet silver chill,
+                And paint the midnight air in drifting white;
+                Beside you, Tuttu, every wind grows still,
+                And every shadow softens into light.
+
+                Not in the lanterns floating far above,
+                Nor in the golden halo of the street,
+                Lies half the wonder of this gentle love—
+                It lives right where our upward glances meet.
+
+                In every sweatered winter, every year,
+                Through painted canvas, film, and starry art,
+                My favorite place will always be right here:
+                One step from you, and miles inside your heart.</div>
+            </article>
+
+            <article class="poem-card">
+              <h3>Winter Light &amp; Tuttu</h3>
+              <div class="poem-meta">Free Verse · Soft &amp; Playful</div>
+              <div class="poem-verse">If I could bottle one exact second,
+                it wouldn't be a grand speech or a postcard view—
+                it would be the split-second before your laugh,
+                when your eyes lift toward the sky
+                and golden lights catch in your smile.
+
+                Somehow, even in pencil and snow,
+                you bring the warmth.
+                Even in ink, watercolor, or starlight,
+                I can't help leaning in—
+                just to stand a little closer
+                to my favorite person in every world.</div>
+            </article>
+          </div>
+        </div>
+
+        <div id="tab-truths" class="tab-panel">
+          <div style="text-align:center; margin-bottom:1.25rem;">
+            <button id="flip-all-btn" class="btn btn-ghost" type="button">Flip All 12 Cards ✦</button>
+          </div>
+          <div id="flip-grid" class="flip-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Constellation of Tuttu -->
+    <section id="constellation" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Chapter III · Interactive Night Sky</span>
+          <h2 class="section-title">The <span class="gold-gradient">Constellation of Tuttu</span></h2>
+          <p class="section-subtitle">
+            Tap the seven glowing stars in the night sky to connect your constellation, hear each harmonic note, and
+            unlock seven promises made for you.
+          </p>
+        </div>
+
+        <div class="constellation-box">
+          <div class="sky-stage">
+            <canvas id="constellation-canvas" width="680" height="440"></canvas>
+            <div id="sky-prompt" class="sky-prompt">Tap the glowing stars (0 / 7 lit)</div>
+          </div>
+
+          <div class="promise-panel">
+            <div>
+              <span class="eyebrow">Seven Promises</span>
+              <h3
+                style="font-family:var(--font-display); font-size:1.85rem; margin:0.4rem 0 0.25rem; color:var(--gold-100);">
+                Light Every Star</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">Each star illuminates a promise—connect
+                all seven for a golden sky finale.</p>
+              <div id="promise-list" class="promise-list"></div>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button id="light-all-stars-btn" class="btn btn-gold" type="button">Light Entire Sky ✦</button>
+              <button id="reset-stars-btn" class="btn btn-ghost" type="button">Reset Sky</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Love Vouchers -->
+    <section id="vouchers" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Chapter IV · Redeemable Keepsakes</span>
+          <h2 class="section-title">Vouchers <span class="gold-gradient">Just For Tuttu</span></h2>
+          <p class="section-subtitle">
+            Zero expiry date, unlimited priority. Tap any golden voucher below whenever you want to claim it.
+          </p>
+        </div>
+
+        <div id="vouchers-grid" class="vouchers-grid"></div>
+        <div style="text-align:center; margin-top:1.75rem;">
+          <button id="reset-vouchers-btn" class="text-btn" type="button">↺ Unclaim all vouchers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Personalized Keepsake Card Studio -->
+    <section id="studio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Chapter V · Keepsake Card Studio</span>
+          <h2 class="section-title">Create &amp; Save <span class="gold-gradient">Your Card</span></h2>
+          <p class="section-subtitle">
+            Pick your favorite portrait style and message to render a framed keepsake card for Tuttu—ready to download
+            or print.
+          </p>
+        </div>
+
+        <div class="studio-box">
+          <div class="studio-controls">
+            <div>
+              <label class="field-label" for="studio-portrait">Choose Portrait World</label>
+              <select id="studio-portrait" class="studio-select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="studio-theme">Card Frame Palette</label>
+              <select id="studio-theme" class="studio-select">
+                <option value="midnight">Midnight Velvet &amp; Champagne Gold</option>
+                <option value="ivory">Warm Ivory Parchment &amp; Antique Gold</option>
+                <option value="rose">Blush Rose &amp; Twilight Ink</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="studio-preset">Inscription Preset</label>
+              <select id="studio-preset" class="studio-select">
+                <option value="Happy New Year 2027, Tuttu — thank you for feeling like home. ♥">Happy New Year 2027 —
+                  Real &amp; Romantic ♥</option>
+                <option value="Happy New Year 2027, Tuttu — thank you for feeling like home. ♥">Happy New Year 2027 —
+                  Real &amp; Romantic ♥</option>
+                <option value="Happy New Year 2027, Tuttu — every sky looks brighter beside you.">Happy New Year 2027,
+                  Tuttu ✨</option>
+                <option value="Happy New Year 2027, Tuttu — every sky looks brighter beside you.">Happy New Year 2027,
+                  Tuttu ✨</option>
+                <option value="Every sky looks softer when I'm looking up beside you, Tuttu.">Every sky looks softer
+                  beside you, Tuttu.</option>
+                <option value="In every universe, my heart still chooses you—again and again.">In every universe, my
+                  heart chooses you.</option>
+                <option value="To Tuttu: my favorite warmth on the coldest evenings. ♥">My favorite warmth on the
+                  coldest evenings.</option>
+                <option value="Forever thankful for your smile, your light, and every memory ahead.">Forever thankful
+                  for your smile and light.</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="studio-message">Custom Note for Tuttu</label>
+              <textarea id="studio-message" class="studio-textarea"
+                maxlength="160">Every sky looks softer when I'm looking up beside you, Tuttu.</textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button id="download-card-btn" class="btn btn-gold" type="button">Download Card PNG ↓</button>
+              <button id="print-page-btn" class="btn btn-ghost" type="button">Print Keepsake 🖨</button>
+            </div>
+            <p id="studio-status" style="margin:0; font-size:0.83rem; color:var(--text-soft);"></p>
+          </div>
+
+          <div class="studio-preview">
+            <canvas id="card-canvas" width="900" height="1280" aria-label="Live custom keepsake card preview"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p style="font-family:var(--font-display); font-size:1.45rem; color:var(--gold-300);">Crafted with love, just
+          for Tuttu ♥</p>
+        <p>Every portrait, verse, star, and voucher inside this keepsake belongs to you.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-inner">
+      <button id="lb-close" class="lightbox-close" type="button" aria-label="Close preview">✕</button>
+      <img id="lb-img" src="" alt="" />
+      <div>
+        <span id="lb-tag" class="eyebrow">Style</span>
+        <h3 id="lb-title" class="section-title" style="font-size:2.1rem; margin-top:0.5rem;">Title</h3>
+        <p id="lb-desc" style="color:var(--text-muted); margin-bottom:1.4rem;"></p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <a id="lb-download" class="btn btn-gold" href="" download>Download Wallpaper ↓</a>
+          <button id="lb-use-studio" class="btn btn-ghost" type="button">Use in Card Studio ✦</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>
